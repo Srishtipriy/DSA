@@ -1,32 +1,50 @@
 class Solution {
 public:
-    void dfs(int i, int j, vector<vector<bool>> &vis, vector<vector<char>>& grid, int n, int m){
-        if(i<0 || j<0 || i>= n|| j>=m || vis[i][j] || grid[i][j] != '1')
-            return;
-
-        vis[i][j]=true;
-
-        dfs(i-1, j  , vis , grid, n , m);    //top        
-        dfs( i , j+1, vis , grid, n , m);    //right
-        dfs(i+1, j  , vis , grid, n , m);    //bottom    
-        dfs( i , j-1, vis , grid, n , m);    //left    
-    }
-    int numIslands(vector<vector<char>>& grid) {
-        int islands = 0;
+    void bfs(int row, int col, vector<vector<int>> &vis, vector<vector<char>> &grid){
+        vis[row][col] = 1;
+        queue<pair<int,int>> q;
+        q.push({row, col});
         int n = grid.size();
         int m = grid[0].size();
 
-        vector<vector<bool>> vis(n, vector<bool> (m , false));   
+        while(!q.empty()){
+            int row = q.front().first;
+            int col = q.front().second;
+            q.pop();
 
-        for(int i=0 ; i<n ;i++){
-            for(int j=0; j<m; j++){
+            //transverse to all eight direction
+            for(int delrow=-1; delrow<=1; delrow++){        // for all 8 directions
+                for(int delcol=-1; delcol<=1; delcol++){
 
-                if( grid[i][j]=='1' && !vis[i][j]){ 
-                    dfs(i , j ,vis , grid, n, m);  //means 1 island visited
-                    islands++;
+                    if(abs(delrow) + abs(delcol) == 1){     //for onlly 4 sides L R U D
+
+                    int nrow = row + delrow;
+                    int ncol = col + delcol;
+                    if(nrow >=0 && nrow <n && ncol >=0 && ncol <m 
+                    && grid[nrow][ncol] == '1' && !vis[nrow][ncol]){
+                        
+                        vis[nrow][ncol] = 1;
+                        q.push({nrow, ncol});
+                    }
+                }
+                }
+            }
+        } 
+    }
+    int numIslands(vector<vector<char>>& grid) {
+        int n = grid.size();
+        int m = grid[0].size();
+
+        vector<vector<int>> vis(n, vector<int>(m, 0 ));
+        int cnt = 0;
+        for(int row = 0; row<n; row++){
+            for(int col =0; col<m; col++){
+                if(!vis[row][col] && grid[row][col] == '1'){
+                    cnt++;
+                    bfs(row, col, vis, grid);
                 }
             }
         }
-    return islands;
+        return cnt;
     }
 };
