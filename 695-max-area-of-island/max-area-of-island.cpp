@@ -1,12 +1,12 @@
 class Solution {
 public:
-    int bfs(int row,int col, vector<vector<int>>& vis, vector<vector<int>>& grid){
+    void bfs(int row,int col, vector<vector<int>>& vis, vector<vector<int>>& grid, int &size){
         vis[row][col] = 1;
         queue<pair<int,int>> q;
         q.push({row,col});
         int n = grid.size();
         int m = grid[0].size();
-        int size = 1;
+        size = 1;
 
         while(!q.empty()){
             int r = q.front().first;
@@ -23,7 +23,6 @@ public:
 
                         if(nr >= 0 && nr < n && nc >= 0 && nc < m
                         && grid[nr][nc] == 1 &&!vis[nr][nc] ){
-
                             vis[nr][nc] = 1;
                             size++;
                             q.push({nr, nc});
@@ -32,8 +31,6 @@ public:
                 }
             }
         }
-
-        return size;
     }
     int maxAreaOfIsland(vector<vector<int>>& grid) {
         int n = grid.size();
@@ -45,7 +42,8 @@ public:
         for(int row = 0; row<n; row++){
             for(int col =0; col<m; col++){
                 if(!vis[row][col] && grid[row][col] == 1){
-                    int sise = bfs(row, col, vis, grid);
+                    int sise = 0;
+                    bfs(row, col, vis, grid, sise);
                     maxi = max(sise, maxi);
                 }
             }
