@@ -1,50 +1,29 @@
 class Solution {
 public:
-    void bfs(int row,int col, vector<vector<int>>& vis, vector<vector<int>>& grid, int &size){
-        vis[row][col] = 1;
-        queue<pair<int,int>> q;
-        q.push({row,col});
-        int n = grid.size();
-        int m = grid[0].size();
-        size = 1;
-
-        while(!q.empty()){
-            int r = q.front().first;
-            int c = q.front().second;
-            q.pop();
-
-            for(int delrow = -1; delrow<=1; delrow++){
-                for(int delcol = -1; delcol<=1; delcol++){
-
-                    if(abs(delrow) + abs(delcol) == 1){
-
-                        int nr = r + delrow;
-                        int nc = c + delcol;
-
-                        if(nr >= 0 && nr < n && nc >= 0 && nc < m
-                        && grid[nr][nc] == 1 &&!vis[nr][nc] ){
-                            vis[nr][nc] = 1;
-                            size++;
-                            q.push({nr, nc});
-                        }
-                    }
-                }
-            }
+    void dfs(int r ,int c, vector<vector<int>>& grid, int &area){
+        if(r < 0 || c < 0 || r >= grid.size() || c >= grid[0].size() || grid[r][c] == 0){
+            return ;
         }
+
+        grid[r][c] = 0;     //Yahan hum visited land ko water bana rahe hain
+        area++;
+
+        dfs(r+1, c, grid, area);
+        dfs(r-1, c, grid, area);
+        dfs(r, c+1, grid, area);
+        dfs(r, c-1, grid, area);
     }
     int maxAreaOfIsland(vector<vector<int>>& grid) {
         int n = grid.size();
         int m = grid[0].size();
         int maxi = 0;
 
-        vector<vector<int>> vis(n, vector<int>(m, 0 ));
-        int cnt = 0;
         for(int row = 0; row<n; row++){
             for(int col =0; col<m; col++){
-                if(!vis[row][col] && grid[row][col] == 1){
-                    int sise = 0;
-                    bfs(row, col, vis, grid, sise);
-                    maxi = max(sise, maxi);
+                if(grid[row][col] == 1){
+                    int size = 0;
+                    dfs(row, col, grid, size);
+                    maxi = max(size, maxi);
                 }
             }
         }
