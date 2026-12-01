@@ -30,6 +30,10 @@ public:
         int m = image[0].size();
         vector<vector<int>> ans = image;
 
+        // if(inicolor == ncolor) {         optional h 
+        //     return ans;
+        // }
+
         bfs(sr, sc, n, m, image, inicolor, ncolor, ans);
         return ans;
     }
