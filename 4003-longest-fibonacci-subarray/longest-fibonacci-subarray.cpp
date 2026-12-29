@@ -9,12 +9,12 @@ public:
         int maxlen = 2;
         int len = 2;
         while( b+1 < n){
-            if((nums[a] + nums[b]) == (nums[b+1])){
+            if((nums[a] + nums[b]) == nums[b+1]){
                 len++;
                 maxlen = max(len, maxlen);
             }
             else{
-                maxlen = max(len, maxlen);
+                //maxlen = max(len, maxlen);
                 len=2;
             }
             a++;
